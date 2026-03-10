@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harrison Jessy — QA Specialist · Digital Strategist · Finance Professional</title>
+<link rel="icon" href="Top Icon Logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Helvetica+Neue:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+  /* ═══════════════════════════════════════════
+     CSS VARIABLES — Modern Alpine Palette
+  ═══════════════════════════════════════════ */
+  :root {
+    --white:        #FFFFFF;
+    --black:        #000000;
+    --off-white:    #F4F4F4;
+    --light-gray:   #E8E8E8;
+    --mid-gray:     #999999;
+    --dark-gray:    #222222;
+    --accent:       #1A1A1A;
+
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body:    'Cormorant Garamond', Georgia, serif;
+    --font-ui:      'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+    --space-xs:  0.5rem;
+    --space-sm:  1rem;
+    --space-md:  2rem;
+    --space-lg:  4rem;
+    --space-xl:  8rem;
+    --space-xxl: 12rem;
+
+    --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --transition-fast: 0.2s ease;
+  }
+
+  /* ═══════════════════════════════════════════
+     RESET & BASE
+  ═══════════════════════════════════════════ */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    background: var(--white);
+    color: var(--black);
+    font-family: var(--font-body);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  img { display: block; max-width: 100%; }
+  a { text-decoration: none; color: inherit; }
+  ul { list-style: none; }
+
+  /* ═══════════════════════════════════════════
+     NAVIGATION
+  ═══════════════════════════════════════════ */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1.6rem var(--space-md);
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    transition: background var(--transition);
+  }
+
+  nav ul {
+    display: flex;
+    gap: var(--space-lg);
+    align-items: center;
+  }
+
+  nav ul li a {
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--black);
+    position: relative;
+    transition: color var(--transition-fast);
+  }
+
+  nav ul li a::after {
+    content: '';
+    position: absolute;
+    bottom: -3px; left: 0;
+    width: 0; height: 1px;
+    background: var(--black);
+    transition: width var(--transition);
+  }
+
+  nav ul li a:hover { color: var(--mid-gray); }
+  nav ul li a:hover::after { width: 100%; }
+
+  /* ═══════════════════════════════════════════
+     HERO SECTION
+  ═══════════════════════════════════════════ */
+  #home {
+    position: relative;
+    height: 100vh;
+    min-height: 700px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      /* subtle grain overlay */
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E"),
+      /* mountain silhouette SVG landscape */
+      linear-gradient(180deg, #2c2c2c 0%, #1a1a1a 30%, #111 60%, #050505 100%);
+    filter: grayscale(1);
+  }
+
+  /* SVG mountain scene embedded as background */
+  .hero-mountains {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(0,0,0,0.88) 0%,
+      rgba(0,0,0,0.5) 40%,
+      rgba(0,0,0,0.15) 100%
+    );
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: var(--space-xl) var(--space-xl) var(--space-xl);
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-ui);
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: var(--space-sm);
+    animation: fadeUp 1s 0.2s both;
+  }
+
+  .hero-name {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 10vw, 9rem);
+    font-weight: 900;
+    line-height: 0.9;
+    color: var(--white);
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    animation: fadeUp 1s 0.4s both;
+  }
+
+  .hero-name span {
+    display: block;
+    color: rgba(255,255,255,0.9);
+  }
+
+  .hero-subtitle {
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    font-weight: 300;
+    color: rgba(255,255,255,0.65);
+    margin-top: var(--space-sm);
+    letter-spacing: 0.05em;
+    animation: fadeUp 1s 0.6s both;
+  }
+
+  .hero-divider {
+    width: 60px;
+    height: 1px;
+    background: rgba(255,255,255,0.3);
+    margin: var(--space-md) 0;
+    animation: fadeUp 1s 0.7s both;
+  }
+
+  .hero-location {
+    font-family: var(--font-ui);
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    animation: fadeUp 1s 0.8s both;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: var(--space-md);
+    right: var(--space-xl);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    animation: fadeUp 1s 1.2s both;
+  }
+
+  .hero-scroll span {
+    font-family: var(--font-ui);
+    font-size: 0.55rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    writing-mode: vertical-rl;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 60px;
+    background: rgba(255,255,255,0.2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scroll-line::after {
+    content: '';
+    position: absolute;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,0.6);
+    animation: scrollDown 2s 1.5s infinite;
+  }
+
+  /* ═══════════════════════════════════════════
+     SECTION SCAFFOLDING
+  ═══════════════════════════════════════════ */
+  section { padding: var(--space-xl) var(--space-xl); }
+
+  .section-label {
+    font-family: var(--font-ui);
+    font-size: 0.62rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+    margin-bottom: var(--space-lg);
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 80px;
+    height: 1px;
+    background: var(--light-gray);
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--black);
+  }
+
+  .section-title em {
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  /* ═══════════════════════════════════════════
+     SERVICES / CORE COMPETENCIES
+  ═══════════════════════════════════════════ */
+  #services {
+    background: var(--white);
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .services-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: var(--space-xl);
+    flex-wrap: wrap;
+    gap: var(--space-md);
+  }
+
+  .services-intro {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    color: var(--mid-gray);
+    max-width: 400px;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--light-gray);
+    border: 1px solid var(--light-gray);
+  }
+
+  .service-card {
+    background: var(--white);
+    padding: var(--space-lg) var(--space-lg);
+    position: relative;
+    overflow: hidden;
+    transition: background var(--transition);
+    cursor: default;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: var(--black);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transition);
+  }
+
+  .service-card:hover { background: var(--off-white); }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-number {
+    font-family: var(--font-display);
+    font-size: 4rem;
+    font-weight: 900;
+    color: var(--light-gray);
+    line-height: 1;
+    margin-bottom: var(--space-md);
+    transition: color var(--transition);
+  }
+
+  .service-card:hover .service-number { color: var(--off-white); }
+
+  .service-icon {
+    width: 32px;
+    height: 32px;
+    margin-bottom: var(--space-md);
+    opacity: 0.7;
+    transition: opacity var(--transition), transform var(--transition);
+  }
+
+  .service-card:hover .service-icon {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+
+  .service-title {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: var(--space-sm);
+    color: var(--black);
+  }
+
+  .service-desc {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--mid-gray);
+    line-height: 1.8;
+    margin-bottom: var(--space-md);
+  }
+
+  .service-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: auto;
+  }
+
+  .tag {
+    font-family: var(--font-ui);
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--light-gray);
+    color: var(--dark-gray);
+    transition: all var(--transition-fast);
+  }
+
+  .service-card:hover .tag {
+    border-color: var(--dark-gray);
+  }
+
+  /* ═══════════════════════════════════════════
+     PARTNERS / SECTORS DARK BANNER
+  ═══════════════════════════════════════════ */
+  #experience {
+    background: var(--black);
+    color: var(--white);
+    padding: var(--space-xl) var(--space-xl);
+  }
+
+  .experience-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .experience-inner .section-label {
+    color: rgba(255,255,255,0.3);
+  }
+
+  .experience-inner .section-label::after {
+    background: rgba(255,255,255,0.1);
+  }
+
+  .experience-inner .section-title {
+    color: var(--white);
+    margin-bottom: var(--space-xl);
+  }
+
+  .experience-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xl);
+    align-items: start;
+  }
+
+  .experience-text {
+    font-family: var(--font-body);
+    font-size: 1.15rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.9;
+    max-width: 480px;
+  }
+
+  .experience-text strong {
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  .roles-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .role-item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-md);
+    padding: var(--space-md) 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    transition: background var(--transition);
+    align-items: start;
+  }
+
+  .role-item:first-child { border-top: 1px solid rgba(255,255,255,0.08); }
+
+  .role-year {
+    font-family: var(--font-ui);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.25);
+    padding-top: 4px;
+    white-space: nowrap;
+  }
+
+  .role-info {}
+
+  .role-title {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.2rem;
+  }
+
+  .role-company {
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.45);
+  }
+
+  /* Sectors ticker */
+  .sectors-ticker {
+    margin-top: var(--space-xl);
+    padding-top: var(--space-lg);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    overflow: hidden;
+  }
+
+  .sectors-track {
+    display: flex;
+    gap: var(--space-xl);
+    animation: ticker 20s linear infinite;
+    white-space: nowrap;
+  }
+
+  .sector-item {
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    font-weight: 400;
+    font-style: italic;
+    color: rgba(255,255,255,0.12);
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+    transition: color var(--transition);
+  }
+
+  .sector-item:hover { color: rgba(255,255,255,0.4); }
+
+  .sector-sep {
+    color: rgba(255,255,255,0.06);
+    font-size: 1rem;
+  }
+
+  /* ═══════════════════════════════════════════
+     PORTFOLIO
+  ═══════════════════════════════════════════ */
+  #portfolio {
+    background: var(--off-white);
+    max-width: 100%;
+  }
+
+  .portfolio-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .portfolio-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: var(--space-lg);
+    flex-wrap: wrap;
+    gap: var(--space-md);
+  }
+
+  .filter-tabs {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    font-family: var(--font-ui);
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.5rem 1.1rem;
+    border: 1px solid var(--light-gray);
+    background: transparent;
+    color: var(--mid-gray);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+  }
+
+  .filter-btn.active,
+  .filter-btn:hover {
+    background: var(--black);
+    color: var(--white);
+    border-color: var(--black);
+  }
+
+  .portfolio-masonry {
+    columns: 3;
+    column-gap: var(--space-sm);
+  }
+
+  .portfolio-item {
+    break-inside: avoid;
+    margin-bottom: var(--space-sm);
+    overflow: hidden;
+    position: relative;
+    background: var(--white);
+    cursor: pointer;
+  }
+
+  .portfolio-visual {
+    width: 100%;
+    aspect-ratio: auto;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .portfolio-item:nth-child(1) .portfolio-visual { padding-top: 130%; }
+  .portfolio-item:nth-child(2) .portfolio-visual { padding-top: 80%; }
+  .portfolio-item:nth-child(3) .portfolio-visual { padding-top: 100%; }
+  .portfolio-item:nth-child(4) .portfolio-visual { padding-top: 110%; }
+  .portfolio-item:nth-child(5) .portfolio-visual { padding-top: 75%; }
+  .portfolio-item:nth-child(6) .portfolio-visual { padding-top: 120%; }
+
+  .portfolio-visual-inner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform var(--transition);
+    overflow: hidden;
+  }
+
+  .portfolio-item:hover .portfolio-visual-inner { transform: scale(1.03); }
+
+  /* Unique backgrounds per card */
+  .pv-1 { background: linear-gradient(135deg, #1a1a1a 0%, #333 100%); }
+  .pv-2 { background: linear-gradient(160deg, #f0f0f0 0%, #d8d8d8 100%); }
+  .pv-3 { background: linear-gradient(135deg, #2a2a2a 0%, #111 100%); }
+  .pv-4 { background: linear-gradient(145deg, #e8e8e8 0%, #f8f8f8 100%); }
+  .pv-5 { background: linear-gradient(135deg, #111 0%, #222 50%, #333 100%); }
+  .pv-6 { background: linear-gradient(160deg, #f4f4f4 0%, #e0e0e0 100%); }
+
+  .portfolio-glyph {
+    font-family: var(--font-display);
+    font-size: clamp(4rem, 8vw, 8rem);
+    font-weight: 900;
+    opacity: 0.07;
+    color: currentColor;
+    letter-spacing: -0.05em;
+    user-select: none;
+  }
+
+  .pv-1 .portfolio-glyph,
+  .pv-3 .portfolio-glyph,
+  .pv-5 .portfolio-glyph { color: var(--white); }
+
+  .portfolio-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: var(--space-md);
+    transition: background var(--transition);
+  }
+
+  .portfolio-item:hover .portfolio-overlay { background: rgba(0,0,0,0.55); }
+
+  .portfolio-overlay-content {
+    transform: translateY(10px);
+    opacity: 0;
+    transition: all var(--transition);
+  }
+
+  .portfolio-item:hover .portfolio-overlay-content {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  .portfolio-overlay-title {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .portfolio-overlay-cat {
+    font-family: var(--font-ui);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-top: 0.3rem;
+  }
+
+  .portfolio-meta {
+    padding: 1rem var(--space-sm);
+  }
+
+  .portfolio-meta-title {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--black);
+    margin-bottom: 0.2rem;
+  }
+
+  .portfolio-meta-sub {
+    font-family: var(--font-ui);
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+  }
+
+  /* ═══════════════════════════════════════════
+     CONTACT
+  ═══════════════════════════════════════════ */
+  #contact {
+    background: var(--white);
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xl);
+    align-items: start;
+    margin-top: var(--space-xl);
+  }
+
+  .contact-cta {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    color: var(--black);
+  }
+
+  .contact-cta em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--mid-gray);
+  }
+
+  .contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    padding-top: var(--space-sm);
+  }
+
+  .contact-item {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: var(--space-sm);
+    align-items: start;
+    padding-bottom: var(--space-md);
+    border-bottom: 1px solid var(--light-gray);
+  }
+
+  .contact-item-label {
+    font-family: var(--font-ui);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+    padding-top: 3px;
+  }
+
+  .contact-item-value {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--black);
+    transition: color var(--transition-fast);
+  }
+
+  .contact-item-value a:hover { color: var(--mid-gray); }
+
+  .btn-primary {
+    display: inline-block;
+    font-family: var(--font-ui);
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 1.2rem 2.5rem;
+    background: var(--black);
+    color: var(--white);
+    border: 1px solid var(--black);
+    margin-top: var(--space-lg);
+    transition: all var(--transition);
+    cursor: pointer;
+  }
+
+  .btn-primary:hover {
+    background: var(--white);
+    color: var(--black);
+  }
+
+  /* ═══════════════════════════════════════════
+     FOOTER
+  ═══════════════════════════════════════════ */
+  footer {
+    background: var(--black);
+    color: rgba(255,255,255,0.3);
+    padding: var(--space-lg) var(--space-xl);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  .footer-name {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .footer-copy {
+    font-family: var(--font-ui);
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  /* ═══════════════════════════════════════════
+     ANIMATIONS
+  ═══════════════════════════════════════════ */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scrollDown {
+    0%   { top: -100%; }
+    100% { top: 200%; }
+  }
+
+  @keyframes ticker {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* Fade-in on scroll */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Staggered children */
+  .fade-in:nth-child(2) { transition-delay: 0.1s; }
+  .fade-in:nth-child(3) { transition-delay: 0.2s; }
+  .fade-in:nth-child(4) { transition-delay: 0.3s; }
+
+  /* ═══════════════════════════════════════════
+     RESPONSIVE
+  ═══════════════════════════════════════════ */
+  @media (max-width: 1024px) {
+    section { padding: var(--space-lg) var(--space-md); }
+    footer  { padding: var(--space-md); }
+
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .experience-layout { grid-template-columns: 1fr; }
+    .portfolio-masonry { columns: 2; }
+    .contact-layout { grid-template-columns: 1fr; }
+    .hero-content { padding: var(--space-xl) var(--space-md) var(--space-lg); }
+    .hero-scroll { right: var(--space-md); }
+  }
+
+  @media (max-width: 640px) {
+    nav ul { gap: var(--space-md); }
+    nav ul li a { font-size: 0.6rem; letter-spacing: 0.15em; }
+
+    .services-grid { grid-template-columns: 1fr; }
+    .portfolio-masonry { columns: 1; }
+
+    .hero-content { padding: var(--space-xl) var(--space-sm) var(--space-md); }
+    .hero-scroll { display: none; }
+
+    .services-header { flex-direction: column; align-items: flex-start; }
+    .portfolio-header { flex-direction: column; align-items: flex-start; }
+  }
+
+  @media (max-width: 420px) {
+    nav ul { gap: 1rem; }
+    nav ul li:nth-child(4),
+    nav ul li:nth-child(5) { display: none; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- ═══════ NAVIGATION ═══════ -->
+<nav id="nav">
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════ HERO ═══════ -->
+<section id="home">
+  <!-- Alpine mountain SVG scene -->
+  <svg class="hero-mountains" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+    <!-- Sky gradient -->
+    <defs>
+      <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#1c1c1c"/>
+        <stop offset="50%" stop-color="#2d2d2d"/>
+        <stop offset="100%" stop-color="#0a0a0a"/>
+      </linearGradient>
+      <linearGradient id="snowGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#e8e8e8" stop-opacity="0.9"/>
+        <stop offset="100%" stop-color="#a0a0a0" stop-opacity="0.3"/>
+      </linearGradient>
+      <!-- Stars -->
+      <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.8"/>
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+
+    <!-- Sky -->
+    <rect width="1440" height="900" fill="url(#skyGrad)"/>
+
+    <!-- Stars -->
+    <circle cx="120" cy="80" r="1" fill="#fff" opacity="0.5"/>
+    <circle cx="280" cy="45" r="1.5" fill="#fff" opacity="0.4"/>
+    <circle cx="450" cy="120" r="1" fill="#fff" opacity="0.6"/>
+    <circle cx="680" cy="60" r="1" fill="#fff" opacity="0.3"/>
+    <circle cx="820" cy="100" r="1.5" fill="#fff" opacity="0.5"/>
+    <circle cx="1000" cy="50" r="1" fill="#fff" opacity="0.4"/>
+    <circle cx="1200" cy="90" r="1" fill="#fff" opacity="0.6"/>
+    <circle cx="1350" cy="130" r="1" fill="#fff" opacity="0.3"/>
+    <circle cx="350" cy="160" r="1" fill="#fff" opacity="0.25"/>
+    <circle cx="950" cy="140" r="1" fill="#fff" opacity="0.3"/>
+    <circle cx="1100" cy="180" r="1.5" fill="#fff" opacity="0.2"/>
+
+    <!-- Far mountain range - very distant, pale -->
+    <path d="M0,520 L80,440 L160,480 L260,390 L380,460 L480,380 L580,430 L680,360 L760,410 L880,320 L980,380 L1080,300 L1180,380 L1280,340 L1380,400 L1440,370 L1440,900 L0,900 Z"
+          fill="#1a1a1a"/>
+
+    <!-- Snow caps far range -->
+    <path d="M260,390 L290,420 L310,400 L330,415 L350,395 L370,420 L390,400 L380,460 L260,390Z" fill="url(#snowGrad)" opacity="0.15"/>
+    <path d="M680,360 L710,395 L730,375 L750,395 L770,365 L760,410 L680,360Z" fill="url(#snowGrad)" opacity="0.15"/>
+    <path d="M1080,300 L1100,335 L1120,315 L1140,340 L1160,310 L1180,380 L1080,300Z" fill="url(#snowGrad)" opacity="0.18"/>
+
+    <!-- Mid mountain range -->
+    <path d="M-40,600 L120,480 L200,530 L340,430 L460,500 L560,410 L680,480 L800,380 L920,460 L1040,360 L1160,440 L1280,380 L1400,460 L1480,420 L1480,900 L-40,900Z"
+          fill="#141414"/>
+
+    <!-- Snow caps mid range -->
+    <path d="M340,430 L370,465 L390,445 L415,462 L440,435 L460,500 L340,430Z" fill="url(#snowGrad)" opacity="0.25"/>
+    <path d="M800,380 L830,415 L855,392 L878,415 L900,385 L920,460 L800,380Z" fill="url(#snowGrad)" opacity="0.28"/>
+    <path d="M1040,360 L1068,398 L1090,374 L1114,398 L1136,368 L1160,440 L1040,360Z" fill="url(#snowGrad)" opacity="0.3"/>
+
+    <!-- Foreground mountain range - dark, close -->
+    <path d="M-60,900 L0,780 L140,700 L240,760 L380,650 L500,720 L620,620 L720,680 L860,580 L980,640 L1100,560 L1220,620 L1360,560 L1480,640 L1540,600 L1540,900Z"
+          fill="#0c0c0c"/>
+
+    <!-- Snow caps foreground -->
+    <path d="M380,650 L415,690 L440,668 L465,688 L490,655 L500,720 L380,650Z" fill="url(#snowGrad)" opacity="0.35"/>
+    <path d="M860,580 L890,618 L918,595 L945,618 L970,585 L980,640 L860,580Z" fill="url(#snowGrad)" opacity="0.38"/>
+    <path d="M1100,560 L1130,600 L1155,578 L1180,598 L1205,565 L1220,620 L1100,560Z" fill="url(#snowGrad)" opacity="0.4"/>
+
+    <!-- Ground fog / atmospheric haze -->
+    <rect x="0" y="820" width="1440" height="80" fill="#050505" opacity="0.9"/>
+    <ellipse cx="720" cy="870" rx="900" ry="80" fill="#030303" opacity="0.7"/>
+  </svg>
+
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Based in Antananarivo, Madagascar</p>
+    <h1 class="hero-name">
+      <span>Harrison</span>
+      <span>Jessy</span>
+    </h1>
+    <p class="hero-subtitle">QA & Backoffice &thinsp;·&thinsp; Social Media Manager &thinsp;·&thinsp; Content Writer</p>
+    <div class="hero-divider"></div>
+    <p class="hero-location">Multi-disciplinary professional &nbsp;—&nbsp; Available for international collaboration</p>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>scroll</span>
+  </div>
+</section>
+
+<!-- ═══════ SERVICES / CORE COMPETENCIES ═══════ -->
+<section id="services">
+  <div class="services-header fade-in">
+    <div>
+      <p class="section-label">Core Competencies</p>
+      <h2 class="section-title">What I<br><em>Bring to the Table</em></h2>
+    </div>
+    <p class="services-intro">A convergence of technical precision, creative strategy, and financial acumen — built across diverse sectors in Madagascar and beyond.</p>
+  </div>
+
+  <div class="services-grid">
+    <!-- Card 1 -->
+    <div class="service-card fade-in">
+      <div class="service-number">01</div>
+      <svg class="service-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="4" y="4" width="10" height="10" stroke="#000" stroke-width="1.5"/>
+        <rect x="18" y="4" width="10" height="10" stroke="#000" stroke-width="1.5"/>
+        <rect x="4" y="18" width="10" height="10" stroke="#000" stroke-width="1.5"/>
+        <circle cx="23" cy="23" r="5" stroke="#000" stroke-width="1.5"/>
+        <path d="M21 23l1.5 1.5L25.5 21" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <h3 class="service-title">Quality Assurance<br>& Technical Ops</h3>
+      <p class="service-desc">Rigorous API testing pipelines using Postman, systematic bug reporting with actionable documentation, and Linux system management on Zorin OS environments — ensuring every release meets the highest standards.</p>
+      <div class="service-tags">
+        <span class="tag">Postman API Testing</span>
+        <span class="tag">Bug Reporting</span>
+        <span class="tag">Linux / Zorin OS</span>
+        <span class="tag">QA Documentation</span>
+        <span class="tag">Test Automation</span>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="service-card fade-in">
+      <div class="service-number">02</div>
+      <svg class="service-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 22 C8 14, 14 18, 16 12 C18 6, 24 10, 28 6" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="6" cy="26" r="2" stroke="#000" stroke-width="1.5"/>
+        <circle cx="16" cy="12" r="2" stroke="#000" stroke-width="1.5"/>
+        <circle cx="26" cy="8" r="2" stroke="#000" stroke-width="1.5"/>
+        <path d="M4 28 H28" stroke="#000" stroke-width="1" opacity="0.3"/>
+      </svg>
+      <h3 class="service-title">Digital Marketing<br>& Community Management</h3>
+      <p class="service-desc">Brand-aligned content strategies that drive measurable engagement. Experience across Energy and Retail sectors, managing community growth, editorial calendars, and cross-channel campaigns.</p>
+      <div class="service-tags">
+        <span class="tag">Brand Strategy</span>
+        <span class="tag">Content Planning</span>
+        <span class="tag">Community Growth</span>
+        <span class="tag">Multi-Sector</span>
+        <span class="tag">Retail</span>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="service-card fade-in">
+      <div class="service-number">03</div>
+      <svg class="service-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="4" y="8" width="24" height="18" rx="1" stroke="#000" stroke-width="1.5"/>
+        <path d="M10 14 L15 19 L22 12" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M4 12 H28" stroke="#000" stroke-width="1" opacity="0.4"/>
+        <circle cx="24" cy="10" r="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+        <path d="M23 10 L23.8 10.8 L25.2 9.2" stroke="#000" stroke-width="1" stroke-linecap="round"/>
+      </svg>
+      <h3 class="service-title">Back-Office<br>& AI Implementation</h3>
+      <p class="service-desc">Spearheaded the <em>Ayu-Rveda</em> AI assistant project — architecting data extraction pipelines and Gemini-driven automation workflows that streamlined back-office operations and reduced manual overhead.</p>
+      <div class="service-tags">
+        <span class="tag">Ayu-Rveda Project</span>
+        <span class="tag">Gemini AI</span>
+        <span class="tag">Data Extraction</span>
+        <span class="tag">Process Automation</span>
+        <span class="tag">Back-Office Ops</span>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="service-card fade-in">
+      <div class="service-number">04</div>
+      <svg class="service-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="5" y="5" width="22" height="22" rx="1" stroke="#000" stroke-width="1.5"/>
+        <path d="M5 11 H27" stroke="#000" stroke-width="1.5"/>
+        <path d="M11 5 V11" stroke="#000" stroke-width="1.5"/>
+        <path d="M21 5 V11" stroke="#000" stroke-width="1.5"/>
+        <path d="M10 17 H22 M10 22 H18" stroke="#000" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+      </svg>
+      <h3 class="service-title">Content<br>Writing</h3>
+      <p class="service-desc">Editorial content writing published on WordPress, with hands-on experience contributing to a French-language blog specialized in cryptocurrency. Also worked on subtitling a Chinese TV series, combining linguistic precision with a strong sense of narrative rhythm.</p>
+      <div class="service-tags">
+        <span class="tag">WordPress integration</span>
+        <span class="tag">Subtitling</span>
+        <span class="tag">Crypto Blog (FR)</span>
+        <span class="tag">Web Copywriting</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CLIENTS / LOGOS ═══════ -->
+<section id="clients" style="background: var(--off-white); padding: var(--space-lg) var(--space-xl);">
+  <div style="max-width: 1400px; margin: 0 auto;">
+
+    <p class="section-label">Companies I've Worked With</p>
+
+    <div style="
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 3rem 4rem;
+      margin-top: var(--space-lg);
+    ">
+
+      <img src="aureon-logo-gold.png"   alt="Aureon"          style="height: 48px; width: auto; filter: grayscale(1); opacity: 0.6; transition: opacity 0.3s, filter 0.3s; object-fit: contain;" onmouseover="this.style.opacity='1';this.style.filter='grayscale(0)'" onmouseout="this.style.opacity='0.6';this.style.filter='grayscale(1)'">
+      <img src="Wello logo.png"         alt="Wello Market"    style="height: 48px; width: auto; filter: grayscale(1); opacity: 0.6; transition: opacity 0.3s, filter 0.3s; object-fit: contain;" onmouseover="this.style.opacity='1';this.style.filter='grayscale(0)'" onmouseout="this.style.opacity='0.6';this.style.filter='grayscale(1)'">
+      <img src="Jovena Logo.jpg"         alt="Jovena"          style="height: 48px; width: auto; filter: grayscale(1); opacity: 0.6; transition: opacity 0.3s, filter 0.3s; object-fit: contain;" onmouseover="this.style.opacity='1';this.style.filter='grayscale(0)'" onmouseout="this.style.opacity='0.6';this.style.filter='grayscale(1)'">
+      <img src="RedSakay Logo.png"      alt="Red Sakay"       style="height: 48px; width: auto; filter: grayscale(1); opacity: 0.6; transition: opacity 0.3s, filter 0.3s; object-fit: contain;" onmouseover="this.style.opacity='1';this.style.filter='grayscale(0)'" onmouseout="this.style.opacity='0.6';this.style.filter='grayscale(1)'">
+      <img src="S2PC Logo.png"          alt="S2PC Peintures"  style="height: 48px; width: auto; filter: grayscale(1); opacity: 0.6; transition: opacity 0.3s, filter 0.3s; object-fit: contain;" onmouseover="this.style.opacity='1';this.style.filter='grayscale(0)'" onmouseout="this.style.opacity='0.6';this.style.filter='grayscale(1)'">
+      <img src="Asset 210.png"          alt="Geno"            style="height: 48px; width: auto; filter: grayscale(1); opacity: 0.6; transition: opacity 0.3s, filter 0.3s; object-fit: contain;" onmouseover="this.style.opacity='1';this.style.filter='grayscale(0)'" onmouseout="this.style.opacity='0.6';this.style.filter='grayscale(1)'">
+      <img src="logo-mento (1).svg"     alt="Mento"           style="height: 48px; width: auto; filter: grayscale(1); opacity: 0.6; transition: opacity 0.3s, filter 0.3s; object-fit: contain;" onmouseover="this.style.opacity='1';this.style.filter='grayscale(0)'" onmouseout="this.style.opacity='0.6';this.style.filter='grayscale(1)'">
+      <img src="hanfstein Group.png"    alt="Hanfstein Group" style="height: 48px; width: auto; filter: grayscale(1); opacity: 0.6; transition: opacity 0.3s, filter 0.3s; object-fit: contain;" onmouseover="this.style.opacity='1';this.style.filter='grayscale(0)'" onmouseout="this.style.opacity='0.6';this.style.filter='grayscale(1)'">
+      <img src="new-row-logo-ayu.svg"   alt="Ayu-Rveda"       style="height: 48px; width: auto; filter: grayscale(1); opacity: 0.6; transition: opacity 0.3s, filter 0.3s; object-fit: contain;" onmouseover="this.style.opacity='1';this.style.filter='grayscale(0)'" onmouseout="this.style.opacity='0.6';this.style.filter='grayscale(1)'">
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ EXPERIENCE / SECTORS ═══════ -->
+<section id="experience">
+  <div class="experience-inner">
+    <p class="section-label" style="color:rgba(255,255,255,0.3)">Partners &amp; Sectors</p>
+    <h2 class="section-title" style="color:var(--white); margin-bottom: var(--space-xl)">Where I've<br><em style="color:rgba(255,255,255,0.4)">Made an Impact</em></h2>
+
+    <div class="experience-layout fade-in">
+      <div>
+        <p class="experience-text">
+          Across Madagascar's most dynamic industries — from international firms in <strong>Banking & Finance</strong> to local leaders in <strong>Energy and Retail</strong> — I've brought technical rigor and strategic clarity to every engagement.
+          <br><br>
+          At <strong>Aureon Madagascar</strong>, I served dual roles as QA Tester and Back-Office Manager, bridging the gap between technical quality and operational efficiency. This cross-functional perspective is the foundation of my multi-disciplinary approach.
+        </p>
+        <a href="mailto:jessyhars@gmail.com" class="btn-primary" style="background:var(--white);color:var(--black);border-color:var(--white);margin-top:var(--space-lg)">Start a Conversation</a>
+      </div>
+
+      <div class="roles-list">
+        <div class="role-item fade-in">
+          <span class="role-year">Jan - March 2026</span>
+          <div class="role-info">
+            <div class="role-title">QA Tester & Back-Office Manager</div>
+            <div class="role-company">Aureon Madagascar</div>
+          </div>
+        </div>
+        <div class="role-item fade-in">
+          <span class="role-year">Sept - Nov 2025</span>
+          <div class="role-info">
+            <div class="role-title">RedSakay Agency</div>
+            <div class="role-company">Energy & Real Estate Clients</div>
+          </div>
+        </div>
+        <div class="role-item fade-in">
+          <span class="role-year">March - Avril 2024</span>
+          <div class="role-info">
+            <div class="role-title">Logistic Operator</div>
+            <div class="role-company">S2PC Peintures</div>
+          </div>
+        </div>
+        <div class="role-item fade-in">
+          <span class="role-year">Feb 2020 - Sep 2023</span>
+          <div class="role-info">
+            <div class="role-title">Law Student</div>
+            <div class="role-company">Faculté de Droit Ankatso</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ticker -->
+    <div class="sectors-ticker">
+      <div class="sectors-track">
+        <span class="sector-item">Quality Assurance</span>
+        <span class="sector-sep">·</span>
+        <span class="sector-item">Digital Strategy</span>
+        <span class="sector-sep">·</span>
+        <span class="sector-item">AI Support</span>
+        <span class="sector-sep">·</span>
+        <span class="sector-item">Community Management</span>
+        <span class="sector-sep">·</span>
+        <span class="sector-item">Social Media Manager</span>
+        <span class="sector-sep">·</span>
+        <span class="sector-item">Subtitling</span>
+        <span class="sector-sep">·</span>
+        <!-- duplicate for seamless loop -->
+        <span class="sector-item">Quality Assurance</span>
+        <span class="sector-sep">·</span>
+        <span class="sector-item">Digital Strategy</span>
+        <span class="sector-sep">·</span>
+        <span class="sector-item">AI Support</span>
+        <span class="sector-sep">·</span>
+        <span class="sector-item">Community Management</span>
+        <span class="sector-sep">·</span>
+        <span class="sector-item">Social Media Manager</span>
+        <span class="sector-sep">·</span>
+        <span class="sector-item">Subtitling</span>
+        <span class="sector-sep">·</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ PORTFOLIO SLIDER ═══════ -->
+<section id="portfolio" style="background: var(--off-white); padding: var(--space-xl) var(--space-xl);">
+  <div style="max-width: 1400px; margin: 0 auto;">
+
+    <div class="portfolio-header fade-in" style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom: var(--space-lg); flex-wrap:wrap; gap: var(--space-md);">
+      <div>
+        <p class="section-label">Recent Work</p>
+        <h2 class="section-title">Selected<br><em>Projects</em></h2>
+      </div>
+      <!-- Compteur -->
+      <div style="font-family: var(--font-display); font-size: 3rem; font-weight:900; color: var(--light-gray); letter-spacing:-0.02em;">
+        <span id="slideCurrentNum">01</span>
+        <span style="font-size:1rem; color: var(--mid-gray); font-weight:300;"> / 05</span>
+      </div>
+    </div>
+
+    <!-- Slider Track -->
+    <div style="position:relative; overflow:hidden; background: var(--white);">
+
+      <div id="sliderTrack" style="
+        display: flex;
+        transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        will-change: transform;
+      ">
+
+        <!-- ── SLIDE 1 ── -->
+        <div style="min-width:100%; position:relative;">
+          <a href="https://www.ayu-rveda.ai/" target="_blank" rel="noopener">
+            <img src="AYU-Landing.png" alt="Credit to Ayu-Rveda"
+              style="width:100%; height:520px; object-fit:cover; object-position:top; display:block;">
+            <div style="
+              position:absolute; bottom:0; left:0; right:0;
+              background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 100%);
+              padding: 2rem 2.5rem;
+            ">
+              <p style="font-family:var(--font-ui); font-size:0.6rem; letter-spacing:0.25em; text-transform:uppercase; color:rgba(255,255,255,0.5); margin-bottom:0.4rem;">Technical QA</p>
+              <h3 style="font-family:var(--font-display); font-size:1.8rem; font-weight:700; color:#fff; margin:0;">Ayu-Rveda</h3>
+            </div>
+          </a>
+        </div>
+
+        <!-- ── SLIDE 2 ── -->
+        <div style="min-width:100%; position:relative;">
+          <a href="https://mento-io.ai/" target="_blank" rel="noopener">
+            <img src="Mento Landing.png" alt="Credit to Mento"
+              style="width:100%; height:520px; object-fit:cover; object-position:top; display:block;">
+            <div style="
+              position:absolute; bottom:0; left:0; right:0;
+              background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 100%);
+              padding: 2rem 2.5rem;
+            ">
+              <p style="font-family:var(--font-ui); font-size:0.6rem; letter-spacing:0.25em; text-transform:uppercase; color:rgba(255,255,255,0.5); margin-bottom:0.4rem;">Digital Strategy</p>
+              <h3 style="font-family:var(--font-display); font-size:1.8rem; font-weight:700; color:#fff; margin:0;">Mento</h3>
+            </div>
+          </a>
+        </div>
+
+        <!-- ── SLIDE 3 ── -->
+        <div style="min-width:100%; position:relative;">
+          <a href="http://genopuzzle.ai/" target="_blank" rel="noopener">
+            <img src="Geno-Landing.png" alt="Credit to GenoPuzzle"
+              style="width:100%; height:520px; object-fit:cover; object-position:top; display:block;">
+            <div style="
+              position:absolute; bottom:0; left:0; right:0;
+              background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 100%);
+              padding: 2rem 2.5rem;
+            ">
+              <p style="font-family:var(--font-ui); font-size:0.6rem; letter-spacing:0.25em; text-transform:uppercase; color:rgba(255,255,255,0.5); margin-bottom:0.4rem;">Finance & Admin</p>
+              <h3 style="font-family:var(--font-display); font-size:1.8rem; font-weight:700; color:#fff; margin:0;">GenoPuzzle</h3>
+            </div>
+          </a>
+        </div>
+
+        <!-- ── SLIDE 4 ── -->
+        <div style="min-width:100%; position:relative;">
+          <a href="https://www.facebook.com/JovenaSourcedEnergies" target="_blank" rel="noopener">
+            <img src="PDC Jovena Madagascar.jpg" alt="Credit to Jovena Madagascar"
+              style="width:100%; height:520px; object-fit:cover; object-position:top; display:block;">
+            <div style="
+              position:absolute; bottom:0; left:0; right:0;
+              background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 100%);
+              padding: 2rem 2.5rem;
+            ">
+              <p style="font-family:var(--font-ui); font-size:0.6rem; letter-spacing:0.25em; text-transform:uppercase; color:rgba(255,255,255,0.5); margin-bottom:0.4rem;">AI Implementation</p>
+              <h3 style="font-family:var(--font-display); font-size:1.8rem; font-weight:700; color:#fff; margin:0;">Jovena Madagascar</h3>
+            </div>
+          </a>
+        </div>
+
+        <!-- ── SLIDE 5 ── -->
+        <div style="min-width:100%; position:relative;">
+          <a href="https://www.facebook.com/profile.php?id=61576309449115" target="_blank" rel="noopener">
+            <img src="Wello Market.jpg" alt="Wello Market"
+              style="width:100%; height:520px; object-fit:cover; object-position:top; display:block;">
+            <div style="
+              position:absolute; bottom:0; left:0; right:0;
+              background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 100%);
+              padding: 2rem 2.5rem;
+            ">
+              <p style="font-family:var(--font-ui); font-size:0.6rem; letter-spacing:0.25em; text-transform:uppercase; color:rgba(255,255,255,0.5); margin-bottom:0.4rem;">Content Writing</p>
+              <h3 style="font-family:var(--font-display); font-size:1.8rem; font-weight:700; color:#fff; margin:0;">Wello Market</h3>
+            </div>
+          </a>
+        </div>
+
+      </div><!-- end track -->
+
+      <!-- Flèche Gauche -->
+      <button onclick="moveSlide(-1)" style="
+        position:absolute; top:50%; left:1.5rem; transform:translateY(-50%);
+        background:rgba(255,255,255,0.9); border:none; width:48px; height:48px;
+        display:flex; align-items:center; justify-content:center;
+        cursor:pointer; transition: background 0.2s;
+        font-size: 1.2rem;
+      " onmouseover="this.style.background='#000';this.style.color='#fff'"
+         onmouseout="this.style.background='rgba(255,255,255,0.9)';this.style.color='#000'">
+        ←
+      </button>
+
+      <!-- Flèche Droite -->
+      <button onclick="moveSlide(1)" style="
+        position:absolute; top:50%; right:1.5rem; transform:translateY(-50%);
+        background:rgba(255,255,255,0.9); border:none; width:48px; height:48px;
+        display:flex; align-items:center; justify-content:center;
+        cursor:pointer; transition: background 0.2s;
+        font-size: 1.2rem;
+      " onmouseover="this.style.background='#000';this.style.color='#fff'"
+         onmouseout="this.style.background='rgba(255,255,255,0.9)';this.style.color='#000'">
+        →
+      </button>
+
+    </div><!-- end slider wrapper -->
+
+    <!-- Dots -->
+    <div style="display:flex; justify-content:center; gap:0.6rem; margin-top:1.5rem;" id="sliderDots">
+      <button onclick="goToSlide(0)" class="dot active-dot" style="width:24px; height:2px; background:#000; border:none; cursor:pointer; transition:all 0.3s;"></button>
+      <button onclick="goToSlide(1)" class="dot" style="width:24px; height:2px; background:#ccc; border:none; cursor:pointer; transition:all 0.3s;"></button>
+      <button onclick="goToSlide(2)" class="dot" style="width:24px; height:2px; background:#ccc; border:none; cursor:pointer; transition:all 0.3s;"></button>
+      <button onclick="goToSlide(3)" class="dot" style="width:24px; height:2px; background:#ccc; border:none; cursor:pointer; transition:all 0.3s;"></button>
+      <button onclick="goToSlide(4)" class="dot" style="width:24px; height:2px; background:#ccc; border:none; cursor:pointer; transition:all 0.3s;"></button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════ SLIDER SCRIPT ═══════ -->
+<script>
+  let currentSlide = 0;
+  const totalSlides = 5;
+  let autoSlideTimer;
+
+  function updateSlider() {
+    document.getElementById('sliderTrack').style.transform = `translateX(-${currentSlide * 100}%)`;
+
+    // Compteur
+    document.getElementById('slideCurrentNum').textContent =
+      String(currentSlide + 1).padStart(2, '0');
+
+    // Dots
+    document.querySelectorAll('.dot').forEach((dot, i) => {
+      dot.style.background = i === currentSlide ? '#000' : '#ccc';
+      dot.style.width      = i === currentSlide ? '40px' : '24px';
+    });
+  }
+
+  function moveSlide(direction) {
+    currentSlide = (currentSlide + direction + totalSlides) % totalSlides;
+    updateSlider();
+    resetAutoSlide();
+  }
+
+  function goToSlide(index) {
+    currentSlide = index;
+    updateSlider();
+    resetAutoSlide();
+  }
+
+  function resetAutoSlide() {
+    clearInterval(autoSlideTimer);
+    autoSlideTimer = setInterval(() => moveSlide(1), 5000);
+  }
+
+  // Démarrage auto
+  autoSlideTimer = setInterval(() => moveSlide(1), 5000);
+</script>
+
+<!-- ═══════ CONTACT ═══════ -->
+<section id="contact">
+  <p class="section-label">Get in Touch</p>
+
+  <div class="contact-layout fade-in">
+    <h2 class="contact-cta">Let's build<br>something<br><em>remarkable</em><br>together.</h2>
+
+    <div class="contact-details">
+      <div class="contact-item">
+        <span class="contact-item-label">Location</span>
+        <span class="contact-item-value">Antananarivo, Madagascar</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-item-label">Availability</span>
+        <span class="contact-item-value">Open to Local & International Projects</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-item-label">Disciplines</span>
+        <span class="contact-item-value">QA · Digital Strategy · Finance · AI</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-item-label">Contact</span>
+        <span class="contact-item-value"><a href="#">+261 38 60 630 04</a></span>
+      </div>
+      <div>
+        <a href="mailto:jessyhars@gmail.com" class="btn-primary">Send a Message</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer>
+  <span class="footer-name">Harrison Jessy</span>
+  <span class="footer-copy">© 2025 · Antananarivo, Madagascar · All rights reserved</span>
+</footer>
+
+<!-- ═══════ JAVASCRIPT ═══════ -->
+<script>
+  // Scroll reveal
+  const observerOptions = { threshold: 0.12, rootMargin: '0px 0px -40px 0px' };
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, observerOptions);
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Portfolio filter
+  function filterPortfolio(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    document.querySelectorAll('.portfolio-item').forEach(item => {
+      if (cat === 'all' || item.dataset.cat === cat) {
+        item.style.opacity = '1';
+        item.style.transform = 'scale(1)';
+        item.style.display = 'block';
+      } else {
+        item.style.opacity = '0.15';
+        item.style.transform = 'scale(0.97)';
+      }
+    });
+  }
+
+  // Sticky nav background on scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 80) {
+      nav.style.borderBottomColor = 'rgba(0,0,0,0.12)';
+    } else {
+      nav.style.borderBottomColor = 'rgba(0,0,0,0.06)';
+    }
+  });
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(anchor.getAttribute('href'));
+      if (target) {
+        const offset = 70;
+        const top = target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
